@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>lifeGame - My Status</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div id="game-container">
+        <header class="hud-panel player-status">
+    <h1>PLAYER STATUS</h1>
+    <div id="player-hud" style="position: relative;">
+        <button id="btn-player-info" class="btn-info">정보</button>
+    </div>
+    <div class="level-info">LV. <span id="player-level">1</span></div>
+    
+    <div class="resource-info" style="color: var(--accent-color); font-weight: bold; margin-bottom: 5px;">
+        💰 : <span id="player-gold">0</span> 💎 : <span id="player-gem">0</span>
+    </div>
+    <div class="progress-bar-container">
+        <div id="exp-bar" class="progress-bar fill-green"></div>
+    </div>
+    <div class="exp-text"><span id="player-exp">0</span> / <span id="player-max-exp">121</span> EXP</div>
+</header>
+
+<footer class="hud-panel action-zone">
+    <h2>ADD CUSTOM TASK</h2>
+    <div class="task-form-section">
+    <button id="toggle-form-btn" class="toggle-btn">➕ To-Do 추가하기</button>
+    
+    <div id="task-form-wrapper" class="form-hidden">
+        
+        <form id="custom-task-form" class="custom-input-form advanced-form">
+            <input type="text" id="task-name" class="full-width" placeholder="할 일 이름 (예: 코딩 공부)" required>
+            
+            <div class="form-group">
+                <label>소요 시간(분)</label>
+                <input type="number" id="task-time" min="1" placeholder="예: 30" required>
+            </div>
+            
+            <div class="form-group">
+            <label>영향 스탯 (검색 및 자율 배분)</label>
+            
+            <datalist id="stat-list">
+            </datalist>
+
+            <div id="dynamic-stat-container">
+                <div class="dynamic-stat-row">
+                    <input type="text" class="stat-search-input" list="stat-list" placeholder="스탯 검색 (예: 지식)">
+                    <input type="number" class="stat-val-input" min="1" placeholder="성장치">
+                    <button type="button" class="btn-remove-stat">X</button>
+                </div>
+            </div>
+            
+            <button type="button" id="btn-add-stat" class="btn-secondary">➕ 새로운 스탯 배분 추가</button>
+        </div>
+            
+            <div class="form-group">
+                <label>난이도</label>
+                <div class="radio-group">
+                    <input type="radio" name="task-diff" id="diff1" value="1" checked><label for="diff1">1</label>
+                    <input type="radio" name="task-diff" id="diff2" value="2"><label for="diff2">2</label>
+                    <input type="radio" name="task-diff" id="diff3" value="3"><label for="diff3">3</label>
+                    <input type="radio" name="task-diff" id="diff4" value="4"><label for="diff4">4</label>
+                    <input type="radio" name="task-diff" id="diff5" value="5"><label for="diff5">5</label>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label>기피도</label>
+                <div class="radio-group">
+                    <input type="radio" name="task-aversion" id="av1" value="1" checked><label for="av1">1</label>
+                    <input type="radio" name="task-aversion" id="av2" value="2"><label for="av2">2</label>
+                    <input type="radio" name="task-aversion" id="av3" value="3"><label for="av3">3</label>
+                    <input type="radio" name="task-aversion" id="av4" value="4"><label for="av4">4</label>
+                    <input type="radio" name="task-aversion" id="av5" value="5"><label for="av5">5</label>
+                </div>
+            </div>
+            
+            <input type="text" id="task-rep-interval" placeholder="반복 (예: 매일, 매주) - 선택">
+            <input type="number" id="task-rep-count" placeholder="횟수 (선택)" min="1">
+            
+            <label class="checkbox-label full-width">
+                <input type="checkbox" id="task-mandatory"> <span><b>⭐필수</b> (완료하지 못했을 때 페널티를 받습니다.) </span>
+            </label>
+
+            <div id="preview-reward" class="preview-reward">
+                예상 보상  <span class="exp-text">0 EXP</span> | <span class="gold-text">0 Gold</span>
+            </div>
+            
+            <button type="submit" class="btn-submit" style="width: 100%; padding: 12px; margin-top: 10px;">To-Do 등록</button>
+        </form>
+    </div>
+</div>
+
+    <h2>QUICK LOG</h2>
+    <div id="action-button-container" class="action-buttons"></div>
+</footer>
+        </footer>
+    </div>
+    <script type="module" src="main.js"></script>
+    <div id="player-info-modal" class="modal-overlay modal-hidden">
+    <div class="modal-content">
+        <div class="modal-header">
+            <h3>📊 플레이어 상세 정보</h3>
+            <button id="btn-close-info">✕</button>
+        </div>
+        
+        <div class="modal-body">
+            <h4 style="margin-top:0; color:#475569;">전체 스탯 목록</h4>
+            
+            <ul id="full-stats-list" class="stat-list-modal">
+                </ul>
+            
+            <div class="add-stat-section">
+                <input type="text" id="new-stat-name-input" placeholder="새 스탯 (예: 인내심)">
+                <button id="btn-add-new-stat">➕ 추가</button>
+            </div>
+        </div>
+    </div>
+</div>
+</body>
+</html>

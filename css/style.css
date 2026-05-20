@@ -1,0 +1,407 @@
+/* 1. 글로벌 박스 사이즈 교정 (패딩이 너비를 초과하지 않도록 억제) */
+*, *::before, *::after {
+    box-sizing: border-box;
+}
+
+:root {
+    /* 눈이 편안한 아주 연한 녹색 바탕 */
+    --bg-color: #F4F7F4; 
+    /* 가독성을 위한 짙은 녹색 텍스트 */
+    --text-color: #2C3E2D; 
+    /* 차분한 테두리 색상 */
+    --border-color: #A3BCA3; 
+    /* 포인트(경험치 바 등) 색상: 부드러운 오렌지/앰버 */
+    --accent-color: #D6893C; 
+    --font-main: 'Pretendard', 'Malgun Gothic', sans-serif;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    font-family: var(--font-main);
+    display: flex;
+    justify-content: center;
+    height: 100vh;
+    overflow: hidden;
+    overflow-y: auto; /* ★ 스크롤 활성화 */
+    padding-bottom: 60px; /* 모바일 하단 쓸림 방지용 여백 */
+}
+
+#game-container {
+    width: 100%;
+    max-width: 480px;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    padding: 15px;
+    gap: 15px;
+}
+
+.hud-panel {
+    border: 1px solid var(--border-color);
+    border-radius: 8px; /* 약간의 둥근 모서리로 부드러운 느낌 추가 */
+    padding: 15px;
+    background: #FFFFFF; /* 패널은 흰색으로 띄워 가독성 확보 */
+    box-shadow: 0 4px 6px rgba(163, 188, 163, 0.15);
+}
+
+h1, h2 {
+    font-size: 1.1rem;
+    margin-bottom: 12px;
+    border-bottom: 2px solid var(--border-color);
+    padding-bottom: 5px;
+    font-weight: 700;
+}
+
+/* 프로그레스 바 */
+.progress-bar-container {
+    width: 100%;
+    height: 12px;
+    background: #E8EEE8;
+    border-radius: 6px;
+    overflow: hidden;
+    margin: 8px 0;
+}
+.progress-bar { height: 100%; transition: width 0.3s ease; }
+.fill-green { background-color: #558B6E; } /* 차분한 녹색 */
+
+/* 입력 폼 및 버튼 */
+.custom-input-form {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    margin-bottom: 15px;
+}
+.custom-input-form input, .custom-input-form select {
+    padding: 8px;
+    border: 1px solid var(--border-color);
+    border-radius: 4px;
+    font-size: 0.9rem;
+}
+.custom-input-form .full-width { grid-column: span 2; }
+.btn-submit {
+    grid-column: span 2;
+    background: #558B6E;
+    color: white;
+    border: none;
+    padding: 10px;
+    border-radius: 4px;
+    cursor: pointer;
+    font-weight: bold;
+}
+.btn-submit:active { background: #3d6650; }
+
+.action-buttons { display: grid; grid-template-columns: 1fr; gap: 8px; }
+.btn-action {
+    background: var(--bg-color);
+    border: 1px solid var(--border-color);
+    color: var(--text-color);
+    padding: 12px;
+    border-radius: 6px;
+    font-weight: bold;
+    cursor: pointer;
+    text-align: left;
+    transition: background 0.2s;
+}
+.btn-action:active { background: #dceddc; }
+
+.advanced-form {
+    grid-template-columns: 1fr 1fr; /* 2열 그리드 유지 */
+    align-items: end;
+}
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+.form-group label {
+    font-size: 0.75rem;
+    color: #666;
+    font-weight: bold;
+}
+.checkbox-label {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.85rem;
+    margin: 5px 0 10px 0;
+    cursor: pointer;
+}
+
+/* 폼 그룹의 메인 라벨 (난이도, 기피도 글자) */
+.input-group > label {
+  font-size: 14px; /* 게임 기본 폰트 크기에 맞춰 조정 (필요시 12px 등으로 변경) */
+  font-weight: bold;
+  color: #166534;
+  margin-bottom: 4px;
+  display: block;
+}
+
+/* 1~5 선택 버튼 (Radio 그룹 스타일링) */
+.radio-group { display: flex; gap: 8px; margin-top: 5px; }
+.radio-group input[type="radio"] { display: none; }
+.radio-group label { 
+  flex: 1; text-align: center; padding: 12px 0; 
+  background: #f0fdf4; border: 1px solid #bbf7d0; 
+  border-radius: 8px; color: #166534; font-weight: bold; 
+  font-size: 14px; /* 메인 라벨과 동일한 크기로 강제 고정 */
+  transition: all 0.2s; 
+}
+.radio-group input[type="radio"]:checked + label { 
+  background: #22c55e; color: white; border-color: #16a34a; 
+}
+
+/* --- 카드 뒤집기 애니메이션 (Flip) --- */
+.todo-card { 
+    perspective: 1000px; /* 3D 공간을 만들어주는 필수 속성 */
+    margin-bottom: 12px; 
+    width: 100%;
+}
+.card-inner { 
+    position: relative; 
+    width: 100%; 
+    transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1); 
+    transform-style: preserve-3d; /* 뒷면을 입체적으로 보존 */
+}
+/* ★ 이 부분이 핵심입니다! card-inner에 flipped가 붙으면 180도 회전 */
+.card-inner.flipped { 
+    transform: rotateX(180deg); 
+}
+
+.card-front, .card-back { 
+    backface-visibility: hidden; /* 카드가 뒤집혔을 때 뒷면의 거울상을 숨김 */
+    padding: 16px; 
+    border-radius: 8px; 
+    border: 1px solid #e2e8f0; 
+}
+.card-front { 
+    background: #ffffff; 
+}
+.card-back { 
+    background: #f0fdf4; 
+    transform: rotateX(180deg); /* 뒷면은 처음부터 180도 돌아간 상태로 대기 */
+    position: absolute; top: 0; left: 0; width: 100%; height: 100%; 
+    display: flex; flex-direction: column; justify-content: center; align-items: center; 
+    border-color: #22c55e;
+}
+
+/* 실시간 예상 보상 미리보기 박스 */
+.preview-reward {
+    margin-top: 12px;
+    margin-bottom: 12px;
+    padding: 12px;
+    background-color: #f8fafc;
+    border: 1px dashed #cbd5e1;
+    border-radius: 8px;
+    text-align: center;
+    font-size: 14px;
+    font-weight: bold;
+    color: #475569;
+}
+.preview-reward .exp-text { color: #16a34a; }
+.preview-reward .gold-text { color: #ca8a04; }
+
+/* 접기/펴기 버튼 및 숨김 클래스 */
+.toggle-btn {
+    width: 100%;
+    padding: 12px;
+    background-color: #f1f5f9;
+    color: #475569;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    font-weight: bold;
+    cursor: pointer;
+    margin-bottom: 10px;
+}
+.toggle-btn:active { background-color: #e2e8f0; }
+
+.form-hidden { 
+    display: none; /* 이 클래스가 있으면 폼이 사라짐 */
+}
+
+/* --- 모바일 폼(Form) 넘침 방지 및 반응형 레이아웃 교정 --- */
+
+/* 2. 폼 컨테이너 가로 넘침 원천 차단 */
+.task-form-section, #custom-task-form {
+    width: 100%;
+    overflow-x: hidden; 
+    padding: 0; /* 외부 여백 최소화 */
+}
+
+/* 3. 입력칸 및 버튼이 부모 박스 안에 쏙 들어가도록 강제 */
+input[type="text"],
+input[type="number"],
+select,
+.toggle-btn,
+.btn-submit {
+    width: 100%;
+    max-width: 100%; 
+    box-sizing: border-box; /* 패딩 포함 100% */
+}
+
+/* 4. 라디오 버튼 5개(1~5) 모바일 화면 찌그러짐 방지 */
+.radio-group {
+    display: flex;
+    flex-wrap: nowrap; /* 무조건 한 줄에 배치 */
+    gap: 4px; /* 모바일 공간 확보를 위해 간격을 살짝 줄임 (기존 8px -> 4px) */
+    width: 100%;
+}
+.radio-group label {
+    padding: 10px 0; /* 터치 영역은 유지하되 상하 패딩 최적화 */
+    font-size: 12px; /* 모바일 화면에 5개가 다 들어가도록 폰트 약간 축소 */
+}
+
+/* 다중 스탯 입력 폼 모바일 최적화 레이아웃 */
+.stat-inputs-container {
+    display: grid;
+    grid-template-columns: 1fr 1fr; /* 모바일에서 2열 배치 */
+    gap: 8px;
+    width: 100%;
+}
+.stat-input-item {
+    display: flex;
+    align-items: center;
+    background: #f8fafc;
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
+    padding: 6px 10px;
+}
+.stat-input-item .stat-label {
+    flex: 1;
+    font-size: 13px;
+    color: #475569;
+    font-weight: bold;
+}
+.stat-input-item .stat-val {
+    width: 50px;
+    padding: 4px;
+    border: 1px solid #94a3b8;
+    border-radius: 4px;
+    text-align: right;
+    font-size: 13px;
+    background: #ffffff;
+}
+
+/* 동적 스탯 입력 행 스타일 */
+.dynamic-stat-row {
+    display: flex;
+    gap: 6px;
+    margin-bottom: 8px;
+    align-items: center;
+}
+.dynamic-stat-row input[type="text"] {
+    flex: 2; /* 텍스트 입력칸을 가장 넓게 */
+}
+.dynamic-stat-row input[type="number"] {
+    flex: 1; /* 숫자칸은 작게 */
+    text-align: right;
+}
+.btn-remove-stat {
+    background: #ef4444; /* 빨간색 삭제 버튼 */
+    color: white;
+    border: none;
+    border-radius: 6px;
+    padding: 10px 12px;
+    font-weight: bold;
+    cursor: pointer;
+}
+.btn-secondary {
+    width: 100%;
+    padding: 10px;
+    background: #f8fafc;
+    color: #0ea5e9; /* 파란색 포인트 */
+    border: 1px dashed #7dd3fc;
+    border-radius: 6px;
+    font-weight: bold;
+    cursor: pointer;
+    margin-bottom: 8px;
+}
+
+/* --- 플레이어 [정보] 버튼 --- */
+.btn-info {
+    position: absolute;
+    top: 15px;
+    right: 15px;
+    background: #f8fafc;
+    border: 1px solid #cbd5e1;
+    color: #475569;
+    border-radius: 6px;
+    padding: 4px 10px;
+    font-size: 12px;
+    font-weight: bold;
+    cursor: pointer;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+}
+
+/* --- 모달(팝업) 기본 스타일 --- */
+.modal-hidden { display: none !important; }
+
+.modal-overlay {
+    position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+    background: rgba(0,0,0,0.6); /* 배경을 어둡게 */
+    display: flex; justify-content: center; align-items: center;
+    z-index: 1000; /* 항상 화면 최상단에 위치 */
+}
+
+.modal-content {
+    background: #ffffff;
+    width: 90%; max-width: 360px;
+    border-radius: 12px;
+    padding: 20px;
+    box-shadow: 0 10px 15px rgba(0,0,0,0.1);
+}
+
+.modal-header {
+    display: flex; justify-content: space-between; align-items: center;
+    border-bottom: 1px solid #e2e8f0;
+    padding-bottom: 10px; margin-bottom: 15px;
+}
+.modal-header h3 { margin: 0; color: #1e293b; font-size: 1.1rem; }
+.modal-header button {
+    background: none; border: none; font-size: 18px; font-weight: bold;
+    cursor: pointer; color: #94a3b8;
+}
+
+/* 모달 내부 스탯 리스트 (스크롤 허용) */
+.stat-list-modal {
+    list-style: none; padding: 0; margin: 0 0 15px 0;
+    max-height: 250px; overflow-y: auto; 
+}
+.stat-list-modal li {
+    display: flex; justify-content: space-between;
+    padding: 10px 4px; border-bottom: 1px dashed #e2e8f0;
+    color: #334155; font-weight: bold; font-size: 14px;
+}
+
+/* 스탯 추가 폼 영역 */
+.add-stat-section { display: flex; gap: 8px; }
+.add-stat-section input {
+    flex: 1; padding: 10px; border: 1px solid #cbd5e1; border-radius: 6px; font-size: 13px;
+}
+.add-stat-section button {
+    padding: 10px 12px; background: #0ea5e9; color: white; border: none;
+    border-radius: 6px; font-weight: bold; cursor: pointer; font-size: 13px;
+}
+
+/* 삭제 버튼 스타일 */
+.btn-delete {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    background: #fee2e2;
+    color: #ef4444;
+    border: none;
+    border-radius: 4px;
+    width: 24px;
+    height: 24px;
+    font-size: 12px;
+    font-weight: bold;
+    cursor: pointer;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+.btn-delete:hover { background: #fecaca; }
+.card-front { position: relative; } /* 자식인 삭제 버튼을 우상단에 위치시키기 위함 */
