@@ -405,3 +405,32 @@ select,
 }
 .btn-delete:hover { background: #fecaca; }
 .card-front { position: relative; } /* 자식인 삭제 버튼을 우상단에 위치시키기 위함 */
+
+/* --- 스탯 편집 모드 UI 스타일 --- */
+.stat-edit-input-name {
+    width: 90px;
+    padding: 2px 4px;
+    border: 1px solid #cbd5e1;
+    border-radius: 4px;
+    font-size: 13px;
+    font-weight: bold;
+}
+.stat-edit-input-val {
+    width: 50px;
+    padding: 2px 4px;
+    border: 1px solid #cbd5e1;
+    border-radius: 4px;
+    text-align: right;
+    font-size: 13px;
+}
+.btn-inline-delete-stat {
+    background: #fee2e2;
+    color: #ef4444;
+    border: none;
+    border-radius: 4px;
+    padding: 2px 6px;
+    font-size: 11px;
+    font-weight: bold;
+    cursor: pointer;
+    margin-left: 6px;
+}

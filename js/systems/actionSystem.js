@@ -22,6 +22,11 @@ export class ActionSystem {
             // 2. 보상 획득 (유저가 입력/계산된 수치 기준)
             data.player.exp += action.expBase;
             data.player.gold += action.goldBase;
+            if (data.player.gem === undefined) data.player.gem = 0; 
+            data.player.gem += 1;
+
+            // 2. 레벨업 검사
+// ...
 
             // 3. 완만한 레벨업 공식 적용 (121.2 * 현재 레벨)
             while (data.player.exp >= data.player.maxExp) {

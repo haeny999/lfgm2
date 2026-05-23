@@ -9,23 +9,32 @@
 <body>
     <div id="game-container">
         <header class="hud-panel player-status">
-    <h1>PLAYER STATUS</h1>
-    <div id="player-hud" style="position: relative;">
-        <button id="btn-player-info" class="btn-info">정보</button>
+    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px;">
+    
+    <h2 style="margin: 0; color: #1e293b;"><b>LV. <span id="player-level">1</b></h2> 
+    
+    <div style="display: flex; gap: 8px;">
+        <button id="btn-player-info" style="padding: 6px 12px; background: #477a58; color: white; border: none; border-radius: 6px; font-weight: bold; cursor: pointer;">정보</button>
+        <button id="btn-open-save-modal" style="padding: 6px 12px; background: #475569; color: white; border: none; border-radius: 6px; font-size: 0.8rem; font-weight: bold; cursor: pointer;">⚙️ 백업/설정</button>
     </div>
-    <div class="level-info">LV. <span id="player-level">1</span></div>
+
+</div>
+    <div id="player-hud" style="position: relative;">
+        
+        
+    </div>
     
     <div class="resource-info" style="color: var(--accent-color); font-weight: bold; margin-bottom: 5px;">
-        💰 : <span id="player-gold">0</span> 💎 : <span id="player-gem">0</span>
+        💰: <span id="player-gold">0</span> 💎: <span id="player-gem">0</span>
     </div>
     <div class="progress-bar-container">
         <div id="exp-bar" class="progress-bar fill-green"></div>
     </div>
-    <div class="exp-text"><span id="player-exp">0</span> / <span id="player-max-exp">121</span> EXP</div>
+    <div class="exp-text"><span id="player-exp">0</span><b> / </b><span id="player-max-exp">121</span> <b>EXP</b></div>
+    <div style="display: flex; justify-content: flex-end; width: 100%; margin-bottom: 10px;">
 </header>
 
 <footer class="hud-panel action-zone">
-    <h2>ADD CUSTOM TASK</h2>
     <div class="task-form-section">
     <button id="toggle-form-btn" class="toggle-btn">➕ To-Do 추가하기</button>
     
@@ -94,8 +103,11 @@
     </div>
 </div>
 
-    <h2>QUICK LOG</h2>
-    <div id="action-button-container" class="action-buttons"></div>
+<div style="display: flex; justify-content: space-between; align-items: center; margin-top: 20px;">
+    <h2>To-Do List</h2>
+    <button id="btn-toggle-compact" style="background:none; border:none; cursor:pointer; font-size: 1.2rem;">⏏️</button>
+</div>
+<div id="action-button-container" class="action-buttons"></div>
 </footer>
         </footer>
     </div>
@@ -103,22 +115,50 @@
     <div id="player-info-modal" class="modal-overlay modal-hidden">
     <div class="modal-content">
         <div class="modal-header">
-            <h3>📊 플레이어 상세 정보</h3>
+            <h3>📊 플레이어 정보</h3>
+            <button id="btn-edit-mode" style="font-size: 12px; padding: 4px 8px; background: #f1f5f9; border: 1px solid #cbd5e1; border-radius: 4px; color: #475569; font-weight: bold; cursor: pointer; margin-left: auto; margin-right: 10px;">편집</button>
             <button id="btn-close-info">✕</button>
         </div>
         
         <div class="modal-body">
-            <h4 style="margin-top:0; color:#475569;">전체 스탯 목록</h4>
-            
-            <ul id="full-stats-list" class="stat-list-modal">
-                </ul>
-            
+            <h4 style="margin-top:0; color:#475569;">📊스탯</h4>
             <div class="add-stat-section">
                 <input type="text" id="new-stat-name-input" placeholder="새 스탯 (예: 인내심)">
                 <button id="btn-add-new-stat">➕ 추가</button>
             </div>
+            
+            <ul id="full-stats-list" class="stat-list-modal">
+                </ul>
         </div>
     </div>
 </div>
+<div id="save-manager-modal" class="modal-hidden" style="position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.7); z-index: 1000; display: flex; justify-content: center; align-items: center; padding: 20px; box-sizing: border-box;">
+        <div style="background: #ffffff; width: 100%; max-width: 400px; border-radius: 12px; overflow: hidden; display: flex; flex-direction: column; max-height: 85vh; box-shadow: 0 10px 25px rgba(0,0,0,0.3);">
+            <div class="modal-header" style="padding: 16px; background: #f8fafc; border-bottom: 1px solid #e2e8f0; display: flex; justify-content: space-between; align-items: center;">
+                <h3 style="margin:0; font-size: 1.1rem; color: #1e293b;">💾 데이터 백업 및 관리</h3>
+                <button id="btn-close-save-modal" style="background: none; border: none; font-size: 20px; cursor: pointer; color: #94a3b8;">✕</button>
+            </div>
+            <div style="padding: 16px; overflow-y: auto; flex: 1;">
+                <div style="background: #f1f5f9; padding: 12px; border-radius: 8px; margin-bottom: 16px;">
+                    <h4 style="margin: 0 0 8px 0; font-size: 0.9rem; color: #475569;">📋 기기 변경용 텍스트 세이브 코드</h4>
+                    <button id="btn-export-all-code" style="width: 100%; padding: 10px; background: #0284c7; color: white; border: none; border-radius: 6px; font-weight: bold; font-size: 0.85rem; cursor: pointer; margin-bottom: 8px;">전체 세이브코드 복사하기</button>
+                    <textarea id="textarea-import-code" placeholder="불러오려면 여기에 세이브코드를 붙여넣으세요." style="width: 100%; height: 60px; padding: 6px; border: 1px solid #cbd5e1; border-radius: 4px; font-size: 0.75rem; resize: none; box-sizing: border-box;"></textarea>
+                    <button id="btn-import-all-code" style="width: 100%; padding: 8px; background: #10b981; color: white; border: none; border-radius: 6px; font-weight: bold; font-size: 0.85rem; cursor: pointer; margin-top: 4px;">코드 불러오기 (덮어쓰기)</button>
+                </div>
+                
+                <h4 style="margin: 0 0 8px 0; font-size: 0.9rem; color: #475569;">🗂️ 수동 세이브</h4>
+                <div id="save-slots-container" style="display: flex; flex-direction: column; gap: 10px;">
+                 </div>
+
+                <div style="margin-top: 24px; padding-top: 16px; border-top: 1px solid #e2e8f0;">
+                    <h4 style="margin: 0 0 8px 0; font-size: 0.9rem; color: #ef4444;">⚠️ 주의</h4>
+                    <button id="btn-reset-game" style="width: 100%; padding: 10px; background: #fee2e2; color: #ef4444; border: 1px solid #fca5a5; border-radius: 6px; font-weight: bold; font-size: 0.85rem; cursor: pointer;">새로 시작하기 (모든 데이터 초기화)</button>
+                </div>
+
+            </div> </div> </div> </body>
+</html>
+            </div>
+        </div>
+    </div>
 </body>
 </html>
